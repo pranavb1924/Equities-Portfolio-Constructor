@@ -165,17 +165,17 @@ The **Architecture** link opens two diagrams of the application itself. *Compone
 ## Architecture
 
 ```mermaid
-flowchart LR
+flowchart TB
+    netlify["Netlify<br/>static build"]
     subgraph browser["Browser"]
         ui["React + TypeScript<br/>six-step guide"]
     end
-    netlify["Netlify<br/>static build"]
     subgraph ec2["AWS EC2 · Docker Compose"]
         caddy["Caddy<br/>HTTPS · Let's Encrypt"]
         api["FastAPI<br/>portfolio_api"]
         engine["Portfolio engine<br/>portfolio_lib · NumPy · pandas"]
-        ff[("Fama-French<br/>five-factor file")]
         db[("PostgreSQL 16<br/>users · prices · runs · audit")]
+        ff[("Fama-French<br/>five-factor file")]
     end
     yahoo["Yahoo Finance<br/>via yfinance"]
 
