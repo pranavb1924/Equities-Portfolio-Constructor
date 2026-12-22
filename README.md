@@ -166,10 +166,7 @@ The **Architecture** link opens two diagrams of the application itself. *Compone
 
 ```mermaid
 flowchart TB
-    netlify["Netlify<br/>static build"]
-    subgraph browser["Browser"]
-        ui["React + TypeScript<br/>six-step guide"]
-    end
+    ui["Browser<br/>React + TypeScript, served by Netlify"]
     subgraph ec2["AWS EC2 · Docker Compose"]
         caddy["Caddy<br/>HTTPS · Let's Encrypt"]
         api["FastAPI<br/>portfolio_api"]
@@ -177,15 +174,14 @@ flowchart TB
         db[("PostgreSQL 16<br/>users · prices · runs · audit")]
         ff[("Fama-French<br/>five-factor file")]
     end
-    yahoo["Yahoo Finance<br/>via yfinance"]
+    yahoo["Yahoo Finance<br/>missing prices only"]
 
-    netlify -- "app files" --> ui
-    ui -- "HTTPS · JSON · Bearer token" --> caddy
-    caddy -- "reverse proxy" --> api
-    api -- "calls" --> engine
-    api -- "SQL" --> db
-    engine -- "reads" --> ff
-    engine -- "missing prices only" --> yahoo
+    ui -- "HTTPS · JSON · token" --> caddy
+    caddy --> api
+    api --> engine
+    api --> db
+    engine --> ff
+    engine --> yahoo
 ```
 
 | Layer | Where | What it does |
